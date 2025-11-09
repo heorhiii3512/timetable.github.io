@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+    <title>Щотижневий розклад</title>
+</head>
+
+<body>
+    <header>
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="avatar"
+            style="width:40px;height:40px;border-radius:50%;margin-right:12px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+
+        <h1>Щотижневий розклад</h1>
+        <button class="btn" id="addBtn">Додати подію</button>
+        <div class="settings-menu">
+            <button class="settings-icon" id="settingsIcon" title="Настройки">⚙️</button>
+            <div class="settings-dropdown" id="settingsDropdown">
+                <button id="themeSwitchMenu">Змінити тему</button>
+                <button id="exportBtnMenu">Експорт (.json)</button>
+                <button id="importBtnMenu">Імпорт</button>
+                <button id="clearBtnMenu">Очистити тиждень</button>
+            </div>
+        </div>
+        <!-- Visible theme toggle that the script expects (id=themeSwitch) -->
+        <button class="theme-switch" id="themeSwitch" title="Тема">🌙</button>
+    </header>
+
+    <main class="container">
+        <div class="small meta">Дані зберігаються в браузері (localStorage). Використай експорт, щоб зберегти резервну
+            копію.</div>
+
+        <div class="week" id="week"></div>
+
+        <div class="footer">
+            <input id="search" class="search" placeholder="Пошук подій..." />
+            <div id="weekProgress"
+                style="width:180px;height:12px;background:#e6e9f2;border-radius:6px;overflow:hidden;margin:0 16px;">
+            </div>
+            <div style="margin-left:auto" class="meta">Поточний тиждень: <span id="weekRange"></span></div>
+        </div>
+    </main>
+
+    <div class="modal-back" id="modalBack" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <h3 id="modalTitle">Додати подію</h3>
+
+            <div style="margin-top:8px">
+                <label for="daySelect">День</label>
+                <select id="daySelect">
+                    <option value="0">Понеділок</option>
+                    <option value="1">Вівторок</option>
+                    <option value="2">Середа</option>
+                    <option value="3">Четвер</option>
+                    <option value="4">П'ятниця</option>
+                    <option value="5">Субота</option>
+                    <option value="6">Неділя</option>
+                </select>
+            </div>
+
+            <div class="form-row" style="margin-top:10px">
+                <div style="flex:0 0 120px">
+                    <label for="timeInput">Час</label>
+                    <input id="timeInput" type="time" />
+                </div>
+                <div style="flex:1">
+                    <label for="titleInput">Назва</label>
+                    <input id="titleInput" placeholder="Наприклад: Зустріч" />
+                </div>
+            </div>
+
+            <div>
+                <label for="descInput">Опис (необов'язково)</label>
+                <textarea id="descInput" rows="3" placeholder="Деталі події..."></textarea>
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+                <button class="btn" id="saveBtn">Зберегти</button>
+                <button class="btn-ghost" id="cancelBtn">Скасувати</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="application/json" style="display:none" />
+    <!-- Hidden buttons for script compatibility: listeners attach to these by id -->
+    <button id="exportBtn" style="display:none" aria-hidden="true"></button>
+    <button id="importBtn" style="display:none" aria-hidden="true"></button>
+    <button id="clearBtn" style="display:none" aria-hidden="true"></button>
+    </body>
+</html>
